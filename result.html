@@ -1,0 +1,84 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Quiz Result</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="result-page">
+
+<div class="result-card">
+
+<h1>🏆 Quiz Completed</h1>
+
+<h2 id="finalScore">0 / 10</h2>
+
+<p id="comment"></p>
+
+<br>
+
+<a href="quiz.html">
+<button class="startBtn">
+🔄 Play Again
+</button>
+</a>
+
+<a href="index.html">
+<button class="backBtn">
+🏠 Home
+</button>
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+// Get score from localStorage
+let score = Number(localStorage.getItem("score")) || 0;
+
+// Display score
+document.getElementById("finalScore").innerHTML = score + " / 10";
+
+// Display comment
+let comment = "";
+
+if(score == 10){
+    comment = "🏆 Outstanding! Perfect Score!";
+}
+else if(score >= 8){
+    comment = "🌟 Excellent Work!";
+}
+else if(score >= 6){
+    comment = "👍 Good Job! Keep Learning.";
+}
+else if(score >= 4){
+    comment = "🙂 Nice Try! Practice More.";
+}
+else{
+    comment = "📚 Don't Give Up! Try Again.";
+}
+
+document.getElementById("comment").innerHTML = comment;
+
+// Clear score after displaying
+localStorage.removeItem("score");
+
+</script>
+
+</body>
+
+</html>
